@@ -1,0 +1,79 @@
+schema_version: 1
+kind: idea
+stage: v_sketch
+next_stage: v_draft
+target_mvp_tag: v0.1
+family: PLT
+target_repository: COPUR/flow-engine-port
+summary: >-
+  Engine-agnostic flow engine on Java 25, Spring Boot 4.2.x and Spring AI: a
+  UI-driven designer and runtime for workflows (multi-step flows) and standalone
+  jobs (single durable activities), visualized in AOUI and, while the Temporal
+  adapter is active, in the Temporal Web UI. Hexagonal ports and adapters, DDD
+  bounded contexts and EDA choreography. Reverse-engineered, engine-neutral
+  concept model (semantics, not APIs) covering jobs, queues, retries, dedupe,
+  fairness, heartbeats, timeouts, flows, signals, updates, timers and approvals,
+  plus agent sessions, read-only ops insight and versioned knowledge packs.
+  Temporal is one adapter; an in-memory adapter and the future own Java engine
+  on Postgres implement the same ports. No coupling to Temporal.
+hard_requirements:
+  - no Temporal dependency outside the Temporal adapter module (ArchUnit)
+  - engine swappable for another technology or the own Java-based orchestrator
+  - AOUI never calls Temporal directly
+  - every adapter passes the shared contract TCK
+  - at-least-once semantics with idempotent handlers
+  - current Python orchestrator is not retrofitted; foundation of the Java/Spring rewrite
+stack:
+  language: java-25
+  framework: spring-boot-4.2.1
+  ai: spring-ai-2.1.1
+  version_rule: latest stable, pinned, auto-bumped
+bounded_contexts:
+  - definitions
+  - runtime
+  - jobs
+  - scheduling
+  - history
+  - agent-session
+  - ops-insight
+  - knowledge
+cross_cutting_principles:
+  - idem
+  - authz-as-resource
+  - epoch-fencing
+priority_context: ops-insight
+concept_sources:
+  - https://docs.temporal.io/standalone-activity
+  - https://docs.temporal.io/evaluate/development-production-features/job-queue
+  - https://github.com/temporalio/samples-java
+  - https://github.com/temporal-community/temporal-agent-harness
+  - https://github.com/temporalio/temporal-mcp
+  - https://github.com/temporalio/skill-temporal-developer
+artifacts:
+  concepts: docs/CONCEPTS.md
+  hld: docs/HLD.md
+  implementation_design: docs/IMPLEMENTATION_DESIGN.md
+  exceptions: docs/EXCEPTIONS.md
+  recovery: docs/RECOVERY.md
+  coe_thresholds: docs/COE_THRESHOLDS.md
+  principles: docs/PRINCIPLES.md
+  eventing: docs/EVENTING.md
+  adr_context_map: docs/adr/ADR-0001-context-map-and-repository-placement.md
+  evolvability: docs/EVOLVABILITY.md
+  adr_evolvability: docs/adr/ADR-0002-evolvability-and-infrastructure-ports.md
+  cosmic_cfp: docs/COSMIC_CFP.md
+  versions: docs/VERSIONS.md
+  knowledge_packs:
+    - knowledge/generic/flow-and-job-rules.md
+    - knowledge/temporal/temporal-adapter-rules.md
+    - knowledge/own-engine/own-engine-rules.md
+  features:
+    - features/flow_design_and_execution.feature
+    - features/standalone_jobs.feature
+    - features/failure_and_recovery.feature
+    - features/adapter_swap.feature
+    - features/aoui_visualization.feature
+    - features/agent_session.feature
+    - features/ops_insight.feature
+    - features/knowledge_pack.feature
+    - features/tck_contract.feature
