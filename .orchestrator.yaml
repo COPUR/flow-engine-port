@@ -77,3 +77,4 @@ artifacts:
     - features/ops_insight.feature
     - features/knowledge_pack.feature
     - features/tck_contract.feature
+    - features/flow_engine_port_v_draft_intake.feature
