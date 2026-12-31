@@ -6,7 +6,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_run:
-    workflows: ["ci", "dependabot-automerge"]
+    workflows: ["ci"]
     types: [completed]
   workflow_dispatch:
 

@@ -24,9 +24,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
-
+# Inherits the calling job permissions: read-only for classification, write access for applying the policy.
 jobs:
   policy:
     name: Dependabot policy
@@ -60,7 +58,7 @@ jobs:
       - name: Apply dependency update policy
         shell: bash
         env:
-          GH_TOKEN: __TOKEN__
+          GH_TOKEN: ${{ github.token }}
           DEPENDABOT_METADATA: ${{ steps.metadata.outputs.updated-dependencies-json || '[]' }}
           REQUIRED_CHECKS: ${{ inputs.required-checks }}
           EXPECTED_WORKFLOWS: ${{ inputs.expected-workflows }}
